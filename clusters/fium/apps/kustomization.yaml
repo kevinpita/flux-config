@@ -4,5 +4,6 @@ resources:
   - gasolinerabot.yaml
   - leon1pbot.yaml
   - nec850.yaml
+  - opengym.yaml
   - reelrelay.yaml
   - tasmota-bot.yaml

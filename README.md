@@ -15,7 +15,7 @@ Pruning is enabled. Removing a managed resource from this configuration also rem
 
 ## Applications
 
-Each file in `clusters/fium/apps` holds one application: an `OCIRepository` for the application's Helm chart in GHCR and a `HelmRelease` that installs it.
+Each file in `clusters/fium/apps` defines one application. Most use an `OCIRepository` for the application's Helm chart in GHCR and a `HelmRelease` that installs it.
 
 The application's CI publishes an image and a chart with the same version on every push to its `main` branch. The `OCIRepository` follows the highest chart version, and the chart deploys the image of its own version. A new build therefore deploys without a change in this repository. To roll back, replace `semver: "*"` in the `OCIRepository` with an earlier version, for example `semver: "0.1.3"`.
 
@@ -25,9 +25,11 @@ The packages of `leon1pbot` are also private. Its `OCIRepository` reads the Secr
 
 The packages of `tasmota-bot` are public, so its `OCIRepository` needs no credentials. Its chart reads the Telegram token from the Secret `tasmota-bot` in the `tasmota-bot` namespace. This Secret is created by hand and is not in Git.
 
+`opengym` installs the upstream Helm chart from a pinned Git tag. It is available on the tailnet at `https://gym.kevinpita.com`. The chart keeps the `opengym-data` claim on uninstall. Back up the entire claim because it contains accounts, passkeys, workouts, uploads, and the session secret.
+
 Drift detection is enabled. Flux reverts manual changes to the resources of a chart on the next reconciliation.
 
-Removing an application file uninstalls its Helm release.
+Removing an application file that defines a `HelmRelease` uninstalls that release.
 
 Application credentials are managed through OpenBao and External Secrets. Git contains configuration and Secret references, while credential values remain outside the repository.
 
@@ -43,7 +45,7 @@ All cluster configuration lives under `clusters/fium`:
 | `flux-system/repo.yaml` | Git source URL, branch, and polling interval. |
 | `flux-system/reconciliation.yaml` | Reconciliation path, interval, and pruning settings. |
 | `apps/kustomization.yaml` | Lists the application files to apply. |
-| `apps/<name>.yaml` | Chart source and Helm release of one application. |
+| `apps/<name>.yaml` | Source and installation configuration for one application. |
 | `matrix-notifier.yaml` | Read-only pod access for the Matrix notifier on the host. |
 
 ## Check the deployment

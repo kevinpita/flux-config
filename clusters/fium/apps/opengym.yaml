@@ -1,0 +1,48 @@
+---
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+metadata:
+  name: opengym
+  namespace: flux-system
+spec:
+  interval: 10m0s
+  url: https://github.com/DuarteSantos8/openGym.git
+  ref:
+    tag: v1.4.5
+  ignore: |
+    /*
+    !/helm/
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: opengym
+  namespace: flux-system
+spec:
+  interval: 10m0s
+  releaseName: opengym
+  targetNamespace: opengym
+  install:
+    createNamespace: true
+  driftDetection:
+    mode: enabled
+  chart:
+    spec:
+      chart: ./helm
+      reconcileStrategy: Revision
+      sourceRef:
+        kind: GitRepository
+        name: opengym
+  values:
+    api:
+      env:
+        RP_ID: gym.kevinpita.com
+        ORIGIN: https://gym.kevinpita.com
+    ingress:
+      enabled: true
+      className: traefik
+      hosts:
+        - host: gym.kevinpita.com
+          paths:
+            - path: /
+              pathType: Prefix
