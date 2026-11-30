@@ -27,6 +27,8 @@ The packages of `tasmota-bot` are public, so its `OCIRepository` needs no creden
 
 `opengym` installs the upstream Helm chart from a pinned Git tag. It is available on the tailnet at `https://gym.kevinpita.com`. The chart keeps the `opengym-data` claim on uninstall. Back up the entire claim because it contains accounts, passkeys, workouts, uploads, and the session secret.
 
+The openGym release reads `ADMIN_UIDS` from the `opengym-admin` Secret in `flux-system`. Create this Secret outside Git before the release reconciles.
+
 Drift detection is enabled. Flux reverts manual changes to the resources of a chart on the next reconciliation.
 
 Removing an application file that defines a `HelmRelease` uninstalls that release.

@@ -33,6 +33,11 @@ spec:
       sourceRef:
         kind: GitRepository
         name: opengym
+  valuesFrom:
+    - kind: Secret
+      name: opengym-admin
+      valuesKey: ADMIN_UIDS
+      targetPath: api.secretEnv.ADMIN_UIDS
   values:
     api:
       env:
