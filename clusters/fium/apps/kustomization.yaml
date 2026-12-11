@@ -1,6 +1,7 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
+  - fastcine.yaml
   - gasolinerabot.yaml
   - leon1pbot.yaml
   - nec850.yaml

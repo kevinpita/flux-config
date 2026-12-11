@@ -1,0 +1,39 @@
+---
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata:
+  name: fastcine
+  namespace: flux-system
+spec:
+  interval: 1m0s
+  url: oci://ghcr.io/kevinpita/charts/fastcine
+  ref:
+    semver: "*"
+  secretRef:
+    name: fastcine-ghcr
+  layerSelector:
+    mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
+    operation: copy
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: fastcine
+  namespace: flux-system
+spec:
+  interval: 10m0s
+  releaseName: fastcine
+  targetNamespace: fastcine
+  install:
+    createNamespace: true
+  driftDetection:
+    mode: enabled
+  chartRef:
+    kind: OCIRepository
+    name: fastcine
+  values:
+    replicaCount: 1
+    imagePullSecrets:
+      - name: ghcr
+    persistence:
+      enabled: true
