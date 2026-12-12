@@ -33,3 +33,7 @@ spec:
   values:
     imagePullSecrets:
       - name: ghcr
+    jev:
+      enabled: true
+      images: false
+      existingSecret: wallalog-typesafe
