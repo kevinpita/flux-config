@@ -1,0 +1,35 @@
+---
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata:
+  name: wallalog
+  namespace: flux-system
+spec:
+  interval: 1m0s
+  url: oci://ghcr.io/kevinpita/charts/wallalog
+  # Highest published version. Pin a version here to roll back.
+  ref:
+    semver: "*"
+  secretRef:
+    name: wallalog-ghcr
+  layerSelector:
+    mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
+    operation: copy
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: wallalog
+  namespace: flux-system
+spec:
+  interval: 10m0s
+  releaseName: wallalog
+  targetNamespace: wallalog-pilot
+  driftDetection:
+    mode: enabled
+  chartRef:
+    kind: OCIRepository
+    name: wallalog
+  values:
+    imagePullSecrets:
+      - name: ghcr

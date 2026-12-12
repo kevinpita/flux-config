@@ -8,3 +8,4 @@ resources:
   - opengym.yaml
   - reelrelay.yaml
   - tasmota-bot.yaml
+  - wallalog.yaml
