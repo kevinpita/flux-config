@@ -37,3 +37,15 @@ spec:
       enabled: true
     postgresql:
       enabled: true
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              group: external-secrets.io
+              version: v1
+              kind: ExternalSecret
+              name: gasolinerabot-secrets
+            patch: |
+              - op: replace
+                path: /spec/refreshInterval
+                value: 2h
